@@ -50,6 +50,14 @@ description: Когда и зачем использовать этот скил
 find ~/agent-home/skills -maxdepth 2 -name SKILL.md | wc -l
 ```
 
+## Spec Kit в новом проекте
+
+```bash
+~/agent-home/scripts/specify-init.sh ~/path/to/project
+```
+
+Создаёт `.specify/` (шаблоны, скрипты, конституция) и не плодит копии скилов: `speckit-*` читаются глобально из `~/.codex/skills`.
+
 ## Docker / Podman
 
 Скилы — это markdown, который агент читает с диска. Контейнер сам по себе не делает их «общими» и не защищает: он нужен для двух других вещей.
