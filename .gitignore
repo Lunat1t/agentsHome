@@ -1,0 +1,6 @@
+# preinstalled system skills, managed by the harness
+skills/.system/
+
+*.bak
+*.tmp
+.DS_Store

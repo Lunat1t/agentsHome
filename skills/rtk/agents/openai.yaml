@@ -1,0 +1,3 @@
+interface:
+  display_name: "RTK"
+  short_description: "Set up and check Codex output filtering"
