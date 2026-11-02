@@ -58,6 +58,14 @@ find ~/agent-home/skills -maxdepth 2 -name SKILL.md | wc -l
 
 Создаёт `.specify/` (шаблоны, скрипты, конституция) и не плодит копии скилов: `speckit-*` читаются глобально из `~/.codex/skills`.
 
+## Слэш-команды OpenCode
+
+```bash
+~/agent-home/scripts/opencode-commands.sh
+```
+
+Генерирует `~/.config/opencode/commands/speckit.*.md` из установленного `specify`, поэтому команды `/speckit.specify`, `/speckit.plan` и остальные доступны в любом проекте. Скрипт идемпотентен — перезапускай после обновления spec-kit.
+
 ## Docker / Podman
 
 Скилы — это markdown, который агент читает с диска. Контейнер сам по себе не делает их «общими» и не защищает: он нужен для двух других вещей.
