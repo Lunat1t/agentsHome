@@ -22,3 +22,11 @@ Before running a Spec Kit skill in a project, check for `.specify/` at that proj
 Use the project's generated `.agents/skills/speckit-*` skills after initialization; the global copies make the commands discoverable across projects. The CLI version can be checked with `specify version`.
 
 @/home/bah/.codex/RTK.md
+
+# Team fast mode
+
+- Keep group-chat replies concise (~700–900 chars) so messages are not truncated and avoid extra rounds.
+- Use the smallest team needed for the task; for small UI cleanup, fold criteria into one shared Mars browser pass instead of two separate browser passes.
+- Run only targeted checks (`tsc --noEmit` + relevant test) on intermediate edits; run the full test suite and `next build` once before final handoff/release.
+- Start Playwright or dev servers only for UI/auth checks and stop them immediately after verification.
+
