@@ -1,6 +1,6 @@
 ---
 name: embedded-systems
-description: Use when developing firmware for microcontrollers, implementing RTOS applications, or optimizing power consumption. Invoke for STM32, ESP32, FreeRTOS, bare-metal, power optimization, real-time systems, configure peripherals, write interrupt handlers, implement DMA transfers, debug timing issues.
+description: "Develop microcontroller firmware and RTOS apps (STM32, ESP32, FreeRTOS, bare-metal). Covers peripherals, interrupts, DMA, timing, and power optimization."
 license: MIT
 metadata:
   author: https://github.com/Jeffallan

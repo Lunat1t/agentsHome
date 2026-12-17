@@ -1,6 +1,6 @@
 ---
 name: rtk
-description: "Configure, verify, or troubleshoot RTK's native Codex command-output filtering across projects. Use when the user asks about RTK setup or its behavior."
+description: "Configure, verify, or troubleshoot RTK's native Codex command-output filtering across projects."
 ---
 
 # RTK for Codex

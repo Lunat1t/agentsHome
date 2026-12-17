@@ -1,7 +1,19 @@
 #!/usr/bin/env bash
-# Generate global OpenCode slash commands for Spec Kit.
-# Produces ~/.config/opencode/commands/speckit.<command>.md from the installed specify CLI.
+# Generate global OpenCode slash commands for Spec Kit and agent-home.
+# Home commands are source-controlled under ~/agent-home/commands/.
 set -euo pipefail
+
+dest="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/commands"
+mkdir -p "$dest"
+
+home_commands="$(cd "$(dirname "${BASH_SOURCE[0]}")/../commands" && pwd)"
+copied=0
+for command_file in "$home_commands"/*.md; do
+  [ -f "$command_file" ] || continue
+  cp "$command_file" "$dest/"
+  copied=$((copied + 1))
+done
+echo "copied: $copied agent-home commands -> $dest"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -9,9 +21,6 @@ trap 'rm -rf "$tmp"' EXIT
 (cd "$tmp" && git init -q \
   && specify init --here --force --non-interactive --ignore-agent-tools \
        --integration opencode >/dev/null)
-
-dest="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/commands"
-mkdir -p "$dest"
 
 python3 - "$tmp/.opencode/commands" "$dest" <<'PY'
 import re

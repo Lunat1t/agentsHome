@@ -4,3 +4,5 @@ skills/.system/
 *.bak
 *.tmp
 .DS_Store
+.agent-runs/
+team/
