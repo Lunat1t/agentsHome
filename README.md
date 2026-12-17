@@ -58,6 +58,27 @@ description: Когда и зачем использовать этот скил
 
 `name` обязан совпадать с именем папки, иначе OpenCode скил не загрузит. У Codex, OpenCode и Antigravity новый скил появляется со следующего сообщения; для Claude Code сначала запусти `scripts/sync.sh`.
 
+## Скилы доступности (AccessLint)
+
+Пять скилов `accessibility-*` взяты из [AccessLint/skills](https://github.com/AccessLint/skills) (MIT, коммит `1e5d8da`): проверка веб-страниц по WCAG 2.2. Источник и локальные правки указаны в `LICENSE.txt` каждого скила.
+
+| Скил | Для чего |
+|---|---|
+| `accessibility-scan` | автоматическая проверка одной страницы движком правил |
+| `accessibility-inspect` | ручные проверки: клавиатура, фокус, имена, зум, reflow |
+| `accessibility-audit` | аудит сайта по WCAG-EM с отчётом о соответствии |
+| `accessibility-fix` | исправить найденное и перепроверить |
+| `accessibility-diff` | какие проблемы добавило или убрало изменение |
+
+Скилы запускают пакеты AccessLint из npm через `npx` (`@accesslint/chrome`, `@accesslint/cli`), поэтому нужны Node.js и Chrome. `accessibility-fix` и `accessibility-audit` также используют MCP-сервер AccessLint, а `accessibility-inspect` — браузерный MCP. Один раз на машине:
+
+```bash
+claude mcp add --scope user accesslint -- npx -y @accesslint/mcp@latest
+claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@latest
+```
+
+Пример из любого проекта: «Проверь доступность http://localhost:3000 через accessibility-scan».
+
 ## Проверка
 
 ```bash
